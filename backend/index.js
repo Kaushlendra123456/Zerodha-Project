@@ -9,6 +9,9 @@ const { HoldingsModel } = require("./model/HoldingsModel");
 const { PositionsModel } = require("./model/PositionsModel");
 const { OrdersModel } = require("./model/OrdersModel");
 
+const { auth } = require("./middleware/auth");
+const authRoutes = require("./routes/authRoutes");
+
 const PORT = process.env.PORT || 3002;
 const uri = process.env.MONGO_URL;
 
@@ -17,72 +20,93 @@ const app = express();
 app.use(cors());
 app.use(bodyParser.json());
 
-// ---------- Seed routes (sirf ek baar data bharne ke liye) ----------
-// Nayi/khali database me data daalna ho to inhe uncomment karo,
-// browser me /addHoldings aur /addPositions ek-ek baar kholo,
-// phir wapas comment kar do (warna data duplicate hoga).
+// ---------- Public routes ----------
+app.get("/", (req, res) => res.send("Pandey Stock Trading Platform API is running"));
+app.use("/auth", authRoutes);
 
-// app.get("/addHoldings", async (req, res) => {
-//   const tempHoldings = [
-//     { name: "BHARTIARTL", qty: 2, avg: 538.05, price: 541.15, net: "+0.58%", day: "+2.99%" },
-//     { name: "HDFCBANK", qty: 2, avg: 1383.4, price: 1522.35, net: "+10.04%", day: "+0.11%" },
-//     { name: "HINDUNILVR", qty: 1, avg: 2335.85, price: 2417.4, net: "+3.49%", day: "+0.21%" },
-//     { name: "INFY", qty: 1, avg: 1350.5, price: 1555.45, net: "+15.18%", day: "-1.60%", isLoss: true },
-//     { name: "ITC", qty: 5, avg: 202.0, price: 207.9, net: "+2.92%", day: "+0.80%" },
-//     { name: "KPITTECH", qty: 5, avg: 250.3, price: 266.45, net: "+6.45%", day: "+3.54%" },
-//     { name: "M&M", qty: 2, avg: 809.9, price: 779.8, net: "-3.72%", day: "-0.01%", isLoss: true },
-//     { name: "RELIANCE", qty: 1, avg: 2193.7, price: 2112.4, net: "-3.71%", day: "+1.44%" },
-//     { name: "SBIN", qty: 4, avg: 324.35, price: 430.2, net: "+32.63%", day: "-0.34%", isLoss: true },
-//     { name: "SGBMAY29", qty: 2, avg: 4727.0, price: 4719.0, net: "-0.17%", day: "+0.15%" },
-//     { name: "TATAPOWER", qty: 5, avg: 104.2, price: 124.15, net: "+19.15%", day: "-0.24%", isLoss: true },
-//     { name: "TCS", qty: 1, avg: 3041.7, price: 3194.8, net: "+5.03%", day: "-0.25%", isLoss: true },
-//     { name: "WIPRO", qty: 4, avg: 489.3, price: 577.75, net: "+18.08%", day: "+0.32%" },
-//   ];
-//
-//   await HoldingsModel.insertMany(tempHoldings);
-//   res.send("Done!");
-// });
-
-// app.get("/addPositions", async (req, res) => {
-//   const tempPositions = [
-//     { product: "CNC", name: "EVEREADY", qty: 2, avg: 316.27, price: 312.35, net: "+0.58%", day: "-1.24%", isLoss: true },
-//     { product: "CNC", name: "JUBLFOOD", qty: 1, avg: 3124.75, price: 3082.65, net: "+10.04%", day: "-1.35%", isLoss: true },
-//   ];
-//
-//   await PositionsModel.insertMany(tempPositions);
-//   res.send("Done!");
-// });
-
-// ---------- Routes ----------
-app.get("/allHoldings", async (req, res) => {
+// ---------- Protected routes (login zaroori) ----------
+app.get("/allHoldings", auth, async (req, res) => {
   try {
-    const allHoldings = await HoldingsModel.find({});
+    const allHoldings = await HoldingsModel.find({ user: req.user.id });
     res.json(allHoldings);
   } catch (err) {
     res.status(500).json({ error: err.message });
   }
 });
 
-app.get("/allPositions", async (req, res) => {
+app.get("/allPositions", auth, async (req, res) => {
   try {
-    const allPositions = await PositionsModel.find({});
+    const allPositions = await PositionsModel.find({ user: req.user.id });
     res.json(allPositions);
   } catch (err) {
     res.status(500).json({ error: err.message });
   }
 });
 
-app.post("/newOrder", async (req, res) => {
+app.get("/allOrders", auth, async (req, res) => {
   try {
-    const newOrder = new OrdersModel({
-      name: req.body.name,
-      qty: req.body.qty,
-      price: req.body.price,
-      mode: req.body.mode,
-    });
+    const allOrders = await OrdersModel.find({ user: req.user.id }).sort({ createdAt: -1 });
+    res.json(allOrders);
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
 
-    await newOrder.save();
-    res.send("Order saved!");
+app.post("/newOrder", auth, async (req, res) => {
+  try {
+    const name = req.body.name;
+    const qty = Number(req.body.qty);
+    const price = Number(req.body.price);
+    const mode = String(req.body.mode || "").toUpperCase();
+
+    if (!name || !(qty > 0) || !(price > 0) || !["BUY", "SELL"].includes(mode)) {
+      return res.status(400).json({ error: "Invalid order details" });
+    }
+
+    const holding = await HoldingsModel.findOne({ user: req.user.id, name });
+
+    if (mode === "SELL") {
+      if (!holding || holding.qty < qty) {
+        return res.status(400).json({ error: "Not enough quantity to sell" });
+      }
+    }
+
+    // order save
+    await OrdersModel.create({ user: req.user.id, name, qty, price, mode });
+
+    // holdings update
+    if (mode === "BUY") {
+      if (holding) {
+        const newQty = holding.qty + qty;
+        holding.avg = (holding.avg * holding.qty + price * qty) / newQty;
+        holding.qty = newQty;
+        holding.price = price;
+        holding.isLoss = holding.price < holding.avg;
+        await holding.save();
+      } else {
+        await HoldingsModel.create({
+          user: req.user.id,
+          name,
+          qty,
+          avg: price,
+          price,
+          net: "0.00%",
+          day: "0.00%",
+          isLoss: false,
+        });
+      }
+    } else {
+      holding.qty -= qty;
+      if (holding.qty === 0) {
+        await HoldingsModel.deleteOne({ _id: holding._id });
+      } else {
+        holding.price = price;
+        holding.isLoss = holding.price < holding.avg;
+        await holding.save();
+      }
+    }
+
+    res.json({ message: "Order executed", mode, name, qty, price });
   } catch (err) {
     res.status(500).json({ error: err.message });
   }
