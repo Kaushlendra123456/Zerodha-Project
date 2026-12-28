@@ -1,26 +1,81 @@
-import React from 'react';
-import LeftSection from './LeftSection';
-import RightSection from './RightSection';
-import Hero from './Hero';
-import Universe from './Universe';
+import React from "react";
+import LeftSection from "./LeftSection";
+import RightSection from "./RightSection";
+import Hero from "./Hero";
+import Universe from "./Universe";
+
 function ProductPage() {
-    return ( 
-        <>
-        <Hero />
-        <LeftSection imageURL="media/kite.png" productName="Kite"  productDesription="Our ultra-fast flagship trading platform with streaming market data, advanced charts, an elegant UI, and more. Enjoy the Kite experience seamlessly on your Android and iOS devices."  tryDemo=""  learnMore="" googlePlay="" appStore=""
-        />
-        <RightSection imageURL="media/console.png" productName="Console"  productDesription="The central dashboard for your Zerodha account. Gain insights into your trades and investments with in-depth reports and visualisations." learnMore=""/>
-        
-        <LeftSection imageURL="media/coin.png" productName="Coin"  productDesription="Buy direct mutual funds online, commission-free, delivered directly to your Demat account. Enjoy the investment experience on your Android and iOS devices."  tryDemo=""  learnMore="" googlePlay="" appStore=""
-        />
-        <RightSection imageURL="media/kiteconnect.png" productName="Kite Connect API"  productDesription="Build powerful trading platforms and experiences with our super simple HTTP/JSON APIs. If you are a startup, build your investment app and showcase it to our clientbase." learnMore=""/>
-        
-        <LeftSection imageURL="media/varsity.png" productName="Varsity mobile"  productDesription="An easy to grasp, collection of stock market lessons with in-depth coverage and illustrations. Content is broken down into bite-size cards to help you learn on the go."  tryDemo=""  learnMore="" googlePlay="" appStore=""
-        />
-        <p className='text-center mt-5 mb-5' >Want to know more about our technology stack? Check out the Zerodha.tech blog.</p>
-        <Universe />
-        </>
-     );
+  return (
+    <>
+      <Hero />
+
+      <div className="container mt-5">
+        <div className="alert alert-light border text-center" role="alert">
+          The products below are real Zerodha products, shown here as the
+          inspiration for this learning project. Pandey Stock Trading Platform
+          is not affiliated with Zerodha. All names, logos and trademarks belong
+          to their respective owners.
+        </div>
+      </div>
+
+      <LeftSection
+        imageURL="/media/kite.png"
+        productName="Kite"
+        productDesription="Zerodha's flagship trading platform with streaming market data, advanced charts and a clean UI. It inspired the trading dashboard in this project."
+        tryDemo="https://kite.zerodha.com"
+        learnMore="https://zerodha.com/products/"
+        googlePlay=""
+        appStore=""
+      />
+      <RightSection
+        imageURL="/media/console.png"
+        productName="Console"
+        productDesription="Zerodha's central dashboard with in-depth reports and visualisations of your trades and investments. It inspired the portfolio and P&L views here."
+        learnMore="https://console.zerodha.com"
+      />
+
+      <LeftSection
+        imageURL="/media/coin.png"
+        productName="Coin"
+        productDesription="Zerodha's platform to buy direct mutual funds online, commission-free."
+        tryDemo="https://coin.zerodha.com"
+        learnMore="https://coin.zerodha.com"
+        googlePlay=""
+        appStore=""
+      />
+      <RightSection
+        imageURL="/media/kiteconnect.png"
+        productName="Kite Connect API"
+        productDesription="Zerodha's HTTP/JSON APIs for building trading platforms and investment apps."
+        learnMore="https://kite.trade"
+      />
+
+      <LeftSection
+        imageURL="/media/varsity.png"
+        productName="Varsity"
+        productDesription="Zerodha's collection of stock market lessons, a great place to learn how markets work."
+        tryDemo="https://zerodha.com/varsity"
+        learnMore="https://zerodha.com/varsity"
+        googlePlay=""
+        appStore=""
+      />
+
+      <p className="text-center mt-5 mb-5">
+        Want to see the technology behind this project? Check out the{" "}
+        <a
+          href="https://github.com/Kaushlendra123456/Zerodha-Project"
+          target="_blank"
+          rel="noopener noreferrer"
+          style={{ textDecoration: "none" }}
+        >
+          source code on GitHub
+        </a>
+        .
+      </p>
+
+      <Universe />
+    </>
+  );
 }
 
 export default ProductPage;

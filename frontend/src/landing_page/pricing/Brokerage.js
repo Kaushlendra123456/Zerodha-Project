@@ -1,30 +1,52 @@
-import React from 'react';
-function Brokerage() {
-    return ( 
-        <div className='container'>
-            <div className='row p-5 mt-5 text-center border-top'>
-                <div className='col-8 p-4'>
-                    <a href='' style={{textDecoration:"none"}}><h3 className='fs-5'>Brokerage calculator</h3></a>
-                    <ul className="text-muted" style={{textAlign:"left",lineHeight:"2.5", fontSize:"12px"}}>
-                        <li>Call  Trade and RMS auto-squareoff</li>
-                        <li>Digital contract notes willbe sent via e-mail.</li>
-                        <li>For NRI account(non-PIS),0.5% executed order for equity.</li>
-                         <li>For NRI account(PIS),0.5% executed order for equity.</li>
-                    </ul>
-                </div>
-                <div className='col-4 p-4'>
-                     <a href=''style={{textDecoration:"none"}}><h3 className='fs-5'>List of charges</h3></a>
-                </div>
-            </div>
-                
-                
-            
+import React from "react";
 
-                
-               
-            
+function Brokerage() {
+  return (
+    <div className="container">
+      <div className="row p-5 mt-5 text-center border-top">
+        <div className="col-12 col-md-8 p-4">
+          <h3 className="fs-5">About this demo platform</h3>
+          <ul
+            className="text-muted"
+            style={{ textAlign: "left", lineHeight: "2.5", fontSize: "14px" }}
+          >
+            <li>All orders are simulated. No real money or real trades are involved.</li>
+            <li>Prices and holdings are for demonstration and learning only.</li>
+            <li>Your portfolio data is private and visible only to your account.</li>
+            <li>Nothing on this platform is investment advice.</li>
+          </ul>
         </div>
-     );
+
+        <div className="col-12 col-md-4 p-4">
+          <h3 className="fs-5">Curious about real charges?</h3>
+          <p className="text-muted" style={{ fontSize: "14px" }}>
+            Real brokers charge brokerage, taxes and fees. See how a real broker
+            calculates them:
+          </p>
+          <a
+            href="https://zerodha.com/brokerage-calculator"
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{ textDecoration: "none" }}
+          >
+            Zerodha brokerage calculator
+          </a>
+          <br />
+          <a
+            href="https://zerodha.com/charges"
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{ textDecoration: "none" }}
+          >
+            Zerodha list of charges
+          </a>
+          <p className="text-muted mt-3" style={{ fontSize: "12px" }}>
+            External links to Zerodha, shown for reference only. Not affiliated.
+          </p>
+        </div>
+      </div>
+    </div>
+  );
 }
 
 export default Brokerage;

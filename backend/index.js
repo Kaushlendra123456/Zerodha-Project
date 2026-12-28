@@ -43,6 +43,41 @@ app.get("/allPositions", auth, async (req, res) => {
   }
 });
 
+// ---------- Demo portfolio (naye user ke liye) ----------
+const demoHoldings = [
+  { name: "HDFCBANK", qty: 2, avg: 1383.4, price: 1522.35, net: "+10.04%", day: "+0.11%", isLoss: false },
+  { name: "INFY", qty: 1, avg: 1350.5, price: 1555.45, net: "+15.18%", day: "-1.60%", isLoss: true },
+  { name: "ITC", qty: 5, avg: 202.0, price: 207.9, net: "+2.92%", day: "+0.80%", isLoss: false },
+  { name: "RELIANCE", qty: 1, avg: 2193.7, price: 2112.4, net: "-3.71%", day: "+1.44%", isLoss: false },
+  { name: "TCS", qty: 1, avg: 3041.7, price: 3194.8, net: "+5.03%", day: "-0.25%", isLoss: true },
+  { name: "WIPRO", qty: 4, avg: 489.3, price: 577.75, net: "+18.08%", day: "+0.32%", isLoss: false },
+];
+
+const demoPositions = [
+  { product: "CNC", name: "EVEREADY", qty: 2, avg: 316.27, price: 312.35, net: "+0.58%", day: "-1.24%", isLoss: true },
+  { product: "CNC", name: "JUBLFOOD", qty: 1, avg: 3124.75, price: 3082.65, net: "+10.04%", day: "-1.35%", isLoss: true },
+];
+
+app.post("/demo/load", auth, async (req, res) => {
+  try {
+    const [h, p] = await Promise.all([
+      HoldingsModel.countDocuments({ user: req.user.id }),
+      PositionsModel.countDocuments({ user: req.user.id }),
+    ]);
+
+    if (h > 0 || p > 0) {
+      return res.status(400).json({ error: "You already have portfolio data" });
+    }
+
+    await HoldingsModel.insertMany(demoHoldings.map((x) => ({ ...x, user: req.user.id })));
+    await PositionsModel.insertMany(demoPositions.map((x) => ({ ...x, user: req.user.id })));
+
+    res.json({ message: "Demo portfolio loaded" });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
 app.get("/allOrders", auth, async (req, res) => {
   try {
     const allOrders = await OrdersModel.find({ user: req.user.id }).sort({ createdAt: -1 });

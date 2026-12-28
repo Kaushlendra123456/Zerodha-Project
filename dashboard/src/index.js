@@ -3,6 +3,10 @@ import ReactDOM from "react-dom/client";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import "./index.css";
 import Home from "./components/Home";
+import { captureTokenFromUrl } from "./auth";
+
+// render se pehle token save karo
+captureTokenFromUrl();
 
 const root = ReactDOM.createRoot(document.getElementById("root"));
 root.render(

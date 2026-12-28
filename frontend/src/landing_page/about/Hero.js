@@ -1,28 +1,61 @@
-import React from 'react';
+import React from "react";
+
 function Hero() {
-    return ( 
-        <div className='container'>
-            <div className='row p-5 mt-5 mb-5'>
-                <h1 className='fs-2 text-center'>
-                    We pioneered the discount broking model in India.<br/>Now, we are breaking ground with our technology
-                </h1>
-            </div>
-            <div className='row p-5 mt-5 border-top text-muted' style={{lineHeight:'1.8',fontSize:'1.2em'}}>
-                <div className='col-6'>
-                    <p>We kick-started operations on the 15th of August, 2010 with the goal of breaking all barriers that traders and investors face in India in terms of cost, support, and technology. We named the company Zerodha, a combination of Zero and "Rodha", the Sanskrit word for barrier.</p>
-                    <p>Today, our disruptive pricing models and in-house technology have made us the biggest stock broker in India.</p>
-                    <p>Over 1.6+ crore clients place billions of orders every year through our powerful ecosystem of investment platforms, contributing over 15% of all Indian retail trading volumes.</p>
-                </div>
-                
-                <div className='col-6'>
-                    <p>In addition, we run a number of popular open online educational and community initiatives to empower retail traders and investors.</p>
-                    <p><a href='' style={{textDecoration:'none'}}>Rainmatter</a>, our fintech fund and incubator, has invested in several fintech startups with the goal of growing the Indian capital markets.</p>
-                    <p>And yet, we are always up to something new every day. Catch up on the latest updates on our blog or see what the media is saying about us or learn more about our business and product philosophies.</p>
-                    
-                </div>
-            </div>
+  return (
+    <div className="container">
+      <div className="row p-5 mt-5 mb-5">
+        <h1 className="fs-2 text-center">
+          Building a smarter way to track and trade.
+          <br />
+          Simple, secure and built from the ground up.
+        </h1>
+      </div>
+
+      <div
+        className="row p-5 mt-5 border-top text-muted"
+        style={{ lineHeight: "1.8", fontSize: "1.2em" }}
+      >
+        <div className="col-12 col-md-6">
+          <p>
+            Pandey Stock Trading Platform is a full-stack investing and stocks
+            dashboard, built to make portfolio tracking and order management
+            simple, clear and fast.
+          </p>
+          <p>
+            This project started with a simple goal: to understand how a real
+            trading platform works end to end, from a secure login to placing a
+            buy or sell order and watching the portfolio update on the
+            dashboard.
+          </p>
+          <p>
+            The platform is built with React.js on the frontend, Node.js and
+            Express.js on the backend, and MongoDB Atlas as the cloud database.
+            It is fully responsive and deployed on the cloud for fast,
+            real-world performance.
+          </p>
         </div>
-     );
+
+        <div className="col-12 col-md-6">
+          <p>
+            Users can create an account, log in securely with JWT
+            authentication, view their holdings and positions, place buy and
+            sell orders, and see their profit and loss at a glance. Every user
+            sees only their own data.
+          </p>
+          <p>
+            Passwords are stored in hashed form, and protected API routes verify
+            a token before any order or portfolio data is read or changed.
+          </p>
+          <p>
+            Pandey Stock Trading Platform is a learning and demonstration
+            project. It does not handle real money and does not execute real
+            trades on any exchange. New features, better data visualisation and
+            cleaner code are added as the project grows.
+          </p>
+        </div>
+      </div>
+    </div>
+  );
 }
 
 export default Hero;

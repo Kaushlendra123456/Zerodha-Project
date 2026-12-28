@@ -1,146 +1,56 @@
 import React from "react";
+import { Link } from "react-router-dom";
+
 function Footer() {
   return (
-    <footer style={{backgroundColor:"rgb(250,250,250)"}}>
-    <div className="container border-top mt-5">
-      <div className="row mt-5">
-        <div className="col">
-          <img src="media/logo.svg" style={{ width: "50%" }} />
-          <p>&copy; 2010 - 2026, Zerodha Broking Ltd. All rights reserved.</p>
+    <footer style={{ backgroundColor: "rgb(250,250,250)" }}>
+      <div className="container border-top mt-5">
+        <div className="row mt-5">
+          <div className="col-12 col-md-4 mb-4">
+            <img
+              src="/media/pandey-logo.jpg"
+              alt="Pandey Stock Trading Platform"
+              style={{ width: "72px", height: "72px", borderRadius: "50%", objectFit: "cover" }}
+              className="mb-2"
+            />
+            <h5 className="fw-bold">Pandey Stock Trading Platform</h5>
+            <p className="text-muted">
+              &copy; 2026 Pandey Stock Trading Platform. All rights reserved.
+            </p>
+          </div>
+
+          <div className="col-6 col-md-2 mb-4">
+            <p className="fw-semibold">Account</p>
+            <Link to="/signup" style={{ textDecoration: "none" }}>Sign up</Link>
+            <br />
+            <Link to="/login" style={{ textDecoration: "none" }}>Login</Link>
+          </div>
+
+          <div className="col-6 col-md-3 mb-4">
+            <p className="fw-semibold">Explore</p>
+            <Link to="/products" style={{ textDecoration: "none" }}>Products</Link>
+            <br />
+            <Link to="/pricing" style={{ textDecoration: "none" }}>Pricing</Link>
+            <br />
+            <Link to="/support" style={{ textDecoration: "none" }}>Support</Link>
+          </div>
+
+          <div className="col-6 col-md-3 mb-4">
+            <p className="fw-semibold">Company</p>
+            <Link to="/about" style={{ textDecoration: "none" }}>About</Link>
+          </div>
         </div>
-        
-        <div className="col" >
-          
-          <p>Account</p>
-          <a href="" style={{textDecoration:"none"}}>Open demat account</a>
-          <br />
-          <a href="" style={{textDecoration:"none"}}>Minor demat account</a>
-          <br />
-          <a href="" style={{textDecoration:"none"}}>NRI demat account</a>
-          <br />
-          <a href="" style={{textDecoration:"none"}}>Commodity</a>
-          <br />
-          <a href="" style={{textDecoration:"none"}}>Dematerialisation</a>
-          <br />
-          <a href="" style={{textDecoration:"none"}}>Fund transfer</a>
-          <br />
-          <a href="" style={{textDecoration:"none"}}>MTF</a>
-          <br />
-          <a href="" style={{textDecoration:"none"}}>Referral program</a>
-          <br />
+
+        <div className="mt-4 mb-5 text-muted" style={{ fontSize: "14px" }}>
+          <p>
+            Pandey Stock Trading Platform is a full-stack portfolio and trading
+            simulation project built for learning and demonstration. It is not a
+            SEBI-registered broker, does not handle real money and does not
+            execute real trades on any exchange. Prices and holdings shown are
+            for demonstration only. Nothing here is investment advice.
+          </p>
         </div>
-        <div className="col">
-          <p>Support</p>
-          <a href="">Contact us</a>
-          <br />
-          <a href="">Support portal</a>
-          <br />
-          <a href="">How to fill a complaints?</a>
-          <br />
-          <a href="">Status of your complaints</a>
-          <br />
-          <a href="">Bulletin</a>
-          <br />
-          <a href="">Circular</a>
-          <br />
-          <a href="">Z-Connect blog</a>
-          <br />
-          <a href="">Downloads</a>
-          <br />
-        </div>
-        <div className="col">
-          <p>Company</p>
-          <a href="">About</a>
-          <br />
-          <a href="">hilosophy</a>
-          <br />
-          <a href="">Press & media</a>
-          <br />
-          <a href="">Careers</a>
-          <br />
-          <a href="">Zerodha Cares (CSR)</a>
-          <br />
-          <a href="">Zerodha.tech</a>
-          <br />
-          <a href="">Open source</a>
-          <br />
-        </div>
-        <div className="col">
-          <p>Quick links</p>
-          <a href="">Upcoming IPOs</a>
-          <br />
-          <a href="">Brokerage charges</a>
-          <br />
-          <a href="">Market holidays</a>
-          <br />
-          <a href="">Economic calendar</a>
-          <br />
-          <a href="">Calculators</a>
-          <br />
-          <a href="">Markets</a>
-          <br />
-          <a href="">Sectors</a>
-          <br />
-        </div>
-        
       </div>
-      <div className="mt-5 text-muted" style={{fontSize:"14px"}}>
-      <p>
-        Zerodha Broking Ltd.: Member of NSE, BSE​ &​ MCX – SEBI Registration
-        no.: INZ000031633 CDSL/NSDL: Depository services through Zerodha Broking
-        Ltd. – SEBI Registration no.: IN-DP-431-2019 Registered Address: Zerodha
-        Broking Ltd., #153/154, 4th Cross, Dollars Colony, Opp. Clarence Public
-        School, J.P Nagar 4th Phase, Bengaluru - 560078, Karnataka, India. For
-        any complaints pertaining to securities broking please write to
-        complaints@zerodha.com, for DP related to dp@zerodha.com. Please ensure
-        you carefully read the Risk Disclosure Document as prescribed by SEBI |
-        ICF
-      </p>
-      <p>
-        Procedure to file a complaint on SEBI SCORES: Register on SCORES portal.
-        Mandatory details for filing complaints on SCORES: Name, PAN, Address,
-        Mobile Number, E-mail ID. Benefits: Effective Communication, Speedy
-        redressal of the grievances Smart Online Dispute Resolution | Grievances
-        Redressal Mechanism Investments in securities market are subject to
-        market risks; read all the related documents carefully before investing.
-      </p>
-      <p>
-        Attention investors: 1) Stock brokers can accept securities as margins
-        from clients only by way of pledge in the depository system w.e.f
-        September 01, 2020. 2) Update your e-mail and phone number with your
-        stock broker / depository participant and receive OTP directly from
-        depository on your e-mail and/or mobile number to create pledge. 3)
-        Check your securities / MF / bonds in the consolidated account statement
-        issued by NSDL/CDSL every month. India's largest broker based on
-        networth as per NSE. NSE broker factsheet
-      </p>
-      <p>
-        "Prevent unauthorised transactions in your account. Update your mobile
-        numbers/email IDs with your stock brokers. Receive information of your
-        transactions directly from Exchange on your mobile/email at the end of
-        the day. Issued in the interest of investors. KYC is one time exercise
-        while dealing in securities markets - once KYC is done through a SEBI
-        registered intermediary (broker, DP, Mutual Fund etc.), you need not
-        undergo the same process again when you approach another intermediary."
-        Dear Investor, if you are subscribing to an IPO, there is no need to
-        issue a cheque. Please write the Bank account number and sign the IPO
-        application form to authorize your bank to make payment in case of
-        allotment. In case of non allotment the funds will remain in your bank
-        account. As a business we don't give stock tips, and have not authorized
-        anyone to trade on behalf of others. If you find anyone claiming to be
-        part of Zerodha and offering such services, please create a ticket here.
-      </p>
-      <p>
-        *Customers availing insurance advisory services offered by Ditto
-        (Tacterial Consulting Private Limited | IRDAI Registered Corporate Agent
-        (Composite) License No CA0738) will not have access to the exchange
-        investor grievance redressal forum, SEBI SCORES/ODR, or arbitration
-        mechanism for such products. NSE BSE MCX Terms & conditions Policies &
-        procedures Privacy policy Disclosure For investor's attention Investor
-        charter
-      </p>
-      </div>
-    </div>
     </footer>
   );
 }
