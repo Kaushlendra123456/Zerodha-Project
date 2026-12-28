@@ -1,0 +1,13 @@
+img { max-width: 100%; height: auto; }
+body { overflow-x: hidden; }
+
+@media (max-width: 768px) {
+  .container, .container-fluid { padding-left: 16px; padding-right: 16px; }
+  .row > [class*="col"] { flex: 0 0 100%; max-width: 100%; margin-left: 0; }
+  .p-5 { padding: 1.5rem !important; }
+  .m-5, .mt-5 { margin-top: 1.5rem !important; }
+  h1 { font-size: 1.7rem; }
+  h2 { font-size: 1.4rem; }
+  .navbar .container-fluid { flex-wrap: wrap; justify-content: center; }
+  table { display: block; overflow-x: auto; }
+}

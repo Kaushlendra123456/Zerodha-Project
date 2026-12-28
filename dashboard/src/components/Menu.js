@@ -1,5 +1,7 @@
 import React, { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
+import MenuIcon from "@mui/icons-material/Menu";
+import CloseIcon from "@mui/icons-material/Close";
 
 import { useUser } from "./UserContext";
 import { logoutToFrontend } from "../auth";
@@ -16,6 +18,7 @@ const menuItems = [
 const Menu = () => {
   const user = useUser();
   const location = useLocation();
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isProfileDropdownOpen, setIsProfileDropdownOpen] = useState(false);
 
   const initials = (user?.name || "U")
@@ -24,6 +27,11 @@ const Menu = () => {
     .slice(0, 2)
     .join("")
     .toUpperCase();
+
+  const closeMenus = () => {
+    setIsMenuOpen(false);
+    setIsProfileDropdownOpen(false);
+  };
 
   return (
     <div className="menu-container">
@@ -38,13 +46,23 @@ const Menu = () => {
         </span>
       </div>
 
-      <div className="menus">
+      <button
+        type="button"
+        className="menu-toggle"
+        aria-label="Menu"
+        aria-expanded={isMenuOpen}
+        onClick={() => setIsMenuOpen(!isMenuOpen)}
+      >
+        {isMenuOpen ? <CloseIcon /> : <MenuIcon />}
+      </button>
+
+      <div className={isMenuOpen ? "menus open" : "menus"}>
         <ul>
           {menuItems.map((item) => {
             const selected = location.pathname === item.to;
             return (
               <li key={item.to}>
-                <Link style={{ textDecoration: "none" }} to={item.to}>
+                <Link style={{ textDecoration: "none" }} to={item.to} onClick={closeMenus}>
                   <p className={selected ? "menu selected" : "menu"}>{item.label}</p>
                 </Link>
               </li>
