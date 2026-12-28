@@ -1,6 +1,6 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
-import { authRequest, saveSession, goToDashboard } from "../../api";
+import { authRequest, saveSession, goToDashboard, wakeServer } from "../../api";
 import "./AuthForm.css";
 
 const EyeIcon = () => (
@@ -28,8 +28,22 @@ function AuthForm({ mode }) {
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  const [slow, setSlow] = useState(false);
 
   const passwordOk = form.password.length >= 6;
+
+  useEffect(() => {
+    wakeServer();
+  }, []);
+
+  useEffect(() => {
+    if (!loading) {
+      setSlow(false);
+      return;
+    }
+    const timer = setTimeout(() => setSlow(true), 4000);
+    return () => clearTimeout(timer);
+  }, [loading]);
 
   const handleChange = (e) => {
     setForm({ ...form, [e.target.name]: e.target.value });
@@ -61,6 +75,7 @@ function AuthForm({ mode }) {
       return;
     }
 
+    setError("");
     setLoading(true);
     try {
       const body = isSignup
@@ -185,6 +200,12 @@ function AuthForm({ mode }) {
                 ? "Create account"
                 : "Log in"}
             </button>
+
+            {slow && (
+              <p className="auth-subtitle" role="status">
+                The server is waking up. This can take about a minute.
+              </p>
+            )}
           </form>
 
           <p className="auth-switch">

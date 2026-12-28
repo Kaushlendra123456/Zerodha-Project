@@ -3,6 +3,11 @@ import { API_URL, DASHBOARD_URL } from "./config";
 const TOKEN_KEY = "pandey_token";
 const USER_KEY = "pandey_user";
 
+// free server idle hone par so jata hai, page khulte hi use jagao
+export function wakeServer() {
+  fetch(`${API_URL}/`).catch(() => {});
+}
+
 export async function authRequest(path, body) {
   let res;
   try {
@@ -12,7 +17,7 @@ export async function authRequest(path, body) {
       body: JSON.stringify(body),
     });
   } catch (err) {
-    throw new Error("Server se connect nahi ho paa raha. Backend chal raha hai?");
+    throw new Error("Unable to reach the server. It may be waking up, please try again in a minute.");
   }
 
   const data = await res.json().catch(() => ({}));
