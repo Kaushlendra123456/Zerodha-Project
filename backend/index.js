@@ -15,9 +15,14 @@ const authRoutes = require("./routes/authRoutes");
 const PORT = process.env.PORT || 3002;
 const uri = process.env.MONGO_URL;
 
+// CLIENT_URLS = comma se alag kiye hue frontend aur dashboard URLs
+const allowedOrigins = (process.env.CLIENT_URLS || "http://localhost:3000,http://localhost:3001")
+  .split(",")
+  .map((url) => url.trim().replace(/\/$/, ""));
+
 const app = express();
 
-app.use(cors());
+app.use(cors({ origin: allowedOrigins }));
 app.use(bodyParser.json());
 
 // ---------- Public routes ----------
@@ -154,6 +159,9 @@ mongoose
     console.log("DB connected ✅");
     app.listen(PORT, () => console.log("App started on port", PORT));
   })
-  .catch((err) => console.log("DB Error:", err.message));
+  .catch((err) => {
+    console.log("DB Error:", err.message);
+    process.exit(1);
+  });
 
 mongoose.connection.on("disconnected", () => console.log("DB disconnected ❌"));
